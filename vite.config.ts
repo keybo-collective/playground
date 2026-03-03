@@ -11,5 +11,14 @@ export default defineConfig({
     minify: false,
     cssMinify: false,
     sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/src/util/via/')) {
+            return 'via';
+          }
+        },
+      },
+    },
   }
 })

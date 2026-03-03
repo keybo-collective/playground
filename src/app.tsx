@@ -17,7 +17,7 @@ export function App() {
         <div className="container-fluid">
           <a className="navbar-brand" href="#">Playground</a>
           <div class="d-flex">
-            <button className="btn btn-primary btn-lg" onClick={() => setOutput(prev => prev + doTheWork() + '\n')}>Go!</button>
+            <button className="btn btn-primary btn-lg" onClick={async () => { const result = await doTheWork(); setOutput(prev => prev + result + '\n'); }}>Go!</button>
             <button className="btn btn-outline-warning btn-lg ms-2" onClick={() => setOutput('')}>Clear</button>
           </div>
         </div>
